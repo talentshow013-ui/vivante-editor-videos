@@ -1,6 +1,6 @@
 # ADR-0015 — Motor Docker para Windows (WSL2) y Mac Intel, con las mismas garantías que apple/container
 
-- **Estado**: Propuesto. Falta la aprobación del usuario: Docker Desktop es software propietario y tiene telemetría (ver ADR-0003), así que entra como excepción.
+- **Estado**: Aceptado (4-dic-2026, aprobado por el dueño del proyecto). Docker Desktop es software propietario y tiene telemetría (ver ADR-0003), así que entra como excepción con dos condiciones: «Send usage statistics» apagado en *Settings → General* (lo pide `INSTALAR.md`) y uso solo dentro de la licencia gratuita (empresa de menos de 250 empleados y US$10M). Alternativa sin telemetría: Docker Engine dentro de WSL.
 - **Fecha**: 2026-12-04
 - **Relacionadas**: ADR-0003 (apple/container como sandbox), ADR-0004 (FFmpeg como proceso aparte) y ADR-0005 (renderizador motion y sandbox de Chromium).
 - **Reauditoría**: con cada versión mayor de Docker Engine o Docker Desktop, o a los 90 días.
