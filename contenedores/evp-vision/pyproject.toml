@@ -1,0 +1,14 @@
+[project]
+name = "evp-vision"
+version = "0.1.0"
+description = "Visión local del Editor de Videos Pro (fase 4): caras (YuNet, OpenCV) y silueta de persona (MODNet, onnxruntime). Corre solo dentro del contenedor, sin red. Nunca decodifica video: recibe cuadros crudos del FFmpeg 9.0.2 de evp-media."
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.5.3",
+    "opencv-contrib-python-headless==4.14.0.94",
+    "onnxruntime==1.30.0",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'aarch64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]   # x86_64: Windows (WSL2) y Mac Intel con Docker (ADR-0015)
+package = false

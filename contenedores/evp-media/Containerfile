@@ -1,0 +1,87 @@
+# evp-media — FFmpeg 9.0.2 compilado SIN soporte de red + whisper.cpp v1.9.4 (CPU).
+# Se construye con red (paso de instalación explícito) y se ejecuta SIEMPRE con --network none.
+# Ver docs/adr/0003-apple-container-sandbox.md y docs/adr/0004-ffmpeg-gpl-proceso-aparte.md.
+
+ARG DEBIAN_BASE=docker.io/library/debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a
+
+FROM ${DEBIAN_BASE} AS build
+
+ARG FFMPEG_VERSION=9.0.2
+ARG FFMPEG_SHA256=8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+ARG FFMPEG_KEY_FPR=FCF986EA15E6E293A5644F10B4322F04D67658D8
+ARG WHISPER_TAG=v1.9.4
+ARG WHISPER_COMMIT=927cfce34f31707e17f2bff35c349632fb9e2c3a
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg xz-utils git build-essential pkg-config cmake nasm \
+      zlib1g-dev libx264-dev libzimg-dev libass-dev libfreetype-dev libharfbuzz-dev \
+      libfribidi-dev libvidstab-dev libsoxr-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY ffmpeg-release-key.asc /src/ffmpeg-release-key.asc
+
+# FFmpeg: descarga + verificación de SHA-256 fijado + firma GPG con la huella de clave fijada.
+RUN curl -sSfLO "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+ && curl -sSfLO "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" \
+ && echo "${FFMPEG_SHA256}  ffmpeg-${FFMPEG_VERSION}.tar.xz" | sha256sum -c - \
+ && export GNUPGHOME="$(mktemp -d)" \
+ && gpg --batch --import /src/ffmpeg-release-key.asc \
+ && gpg --batch --with-colons --fingerprint | grep -q "^fpr:::::::::${FFMPEG_KEY_FPR}:" \
+ && gpg --batch --verify "ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" "ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+ && tar -xJf "ffmpeg-${FFMPEG_VERSION}.tar.xz"
+
+WORKDIR /src/ffmpeg-${FFMPEG_VERSION}
+RUN ./configure \
+      --prefix=/opt/evp \
+      --enable-gpl \
+      --disable-network \
+      --disable-protocols --enable-protocol=file,pipe \
+      --disable-autodetect \
+      --disable-doc --disable-ffplay --disable-debug \
+      --enable-zlib \
+      --enable-libx264 --enable-libzimg --enable-libass --enable-libfreetype \
+      --enable-libharfbuzz --enable-libfribidi --enable-libvidstab --enable-libsoxr \
+ && make -j"$(nproc)" \
+ && make install
+
+# whisper.cpp: tag fijado y verificación del commit exacto.
+WORKDIR /src
+RUN git -c advice.detachedHead=false clone --depth 1 --branch "${WHISPER_TAG}" \
+      https://github.com/ggml-org/whisper.cpp.git whisper.cpp \
+ && test "$(git -C whisper.cpp rev-parse HEAD)" = "${WHISPER_COMMIT}"
+WORKDIR /src/whisper.cpp
+RUN cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+      -DGGML_NATIVE=ON -DGGML_OPENMP=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON \
+ && cmake --build build -j"$(nproc)" --target whisper-cli \
+ && install -m 0755 build/bin/whisper-cli /opt/evp/bin/whisper-cli
+
+# Paquetes de runtime realmente necesarios (derivados de las librerías enlazadas).
+RUN for b in ffmpeg ffprobe whisper-cli; do ldd "/opt/evp/bin/$b"; done \
+      | awk '/=> \//{print $3}' | sort -u | xargs -r readlink -f | sort -u \
+      | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u > /opt/evp/paquetes-runtime.txt \
+ && test -s /opt/evp/paquetes-runtime.txt \
+ && /opt/evp/bin/ffmpeg -hide_banner -buildconf > /opt/evp/ffmpeg-buildconf.txt \
+ && echo "whisper.cpp ${WHISPER_TAG} ${WHISPER_COMMIT}" > /opt/evp/versiones.txt \
+ && /opt/evp/bin/ffmpeg -hide_banner -version | head -1 >> /opt/evp/versiones.txt
+
+
+FROM ${DEBIAN_BASE} AS runtime
+
+COPY --from=build /opt/evp /opt/evp
+RUN apt-get update \
+ && xargs -r -a /opt/evp/paquetes-runtime.txt apt-get install -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --uid 1000 --create-home --shell /usr/sbin/nologin evp \
+ && ln -s /opt/evp/bin/ffmpeg /usr/local/bin/ffmpeg \
+ && ln -s /opt/evp/bin/ffprobe /usr/local/bin/ffprobe \
+ && ln -s /opt/evp/bin/whisper-cli /usr/local/bin/whisper-cli \
+ && ffmpeg -hide_banner -version >/dev/null \
+ && ffprobe -hide_banner -version >/dev/null \
+ && whisper-cli --help >/dev/null 2>&1 \
+ && ! ffmpeg -hide_banner -protocols 2>/dev/null | grep -qE '^ +(https?|tcp|udp|rtmp|rtsp|ftp)$'
+
+ENV DO_NOT_TRACK=1
+USER 1000:1000
+WORKDIR /trabajo

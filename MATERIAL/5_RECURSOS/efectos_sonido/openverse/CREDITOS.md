@@ -1,0 +1,113 @@
+# Créditos de sonidos de Openverse
+
+Los «by» exigen crédito en la descripción del video.
+
+- **camera_shutter-3290f0e3.mp3** — "Camera Shutter" by roachpowder is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **fire_crackles-914bb44e.mp3** — "fire crackles" by florianreichelt is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **water_pouring_into_glass_aif-c30a8ff0.mp3** — "Water pouring into glass.aif" by carroll27 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **single_water_drop-3b3af210.mp3** — "Single Water Drop" by paespedro is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **water_drop_splash-822b6410.mp3** — "Water drop / Splash" by bxyorna is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **clock_ticking-d4ea3ac7.mp3** — "Clock ticking" by olver is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **gavel_on_wooden_desk-04f06253.mp3** — "Gavel on wooden desk" by Aerny is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **wood_hammer_gavel_knock_pound_jury_court-3ea88ccb.mp3** — "wood hammer, gavel, knock, pound, jury, court.mp3" by JohnsonBrandEditing is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **paper_rustle-910aa4c0.mp3** — "Paper Rustle" by BenjaminNelan is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **bright_cinematic_boom_fast_reverb-5f3939f0.mp3** — "Bright Cinematic Boom (Fast Reverb)" by cookies+policy is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **deep_whoosh_1-eab8a6e2.mp3** — "Deep Whoosh #1" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **swosh_swoosh_whoosh_air_sound_free_high_-f1dc6045.mp3** — "Swosh swoosh whoosh air sound, free, high quality" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **swipe_whoosh-b7ae7822.mp3** — "Swipe Whoosh" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **ui_button_click-d3ab488b.mp3** — "UI Button Click" by benzix2 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **dullthud_wav-8ca01a13.mp3** — "DullThud.wav" by TriqyStudio is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **pen_write_scribble_dlugopis_pisanie_mp3-14d26536.mp3** — "pen write scribble dlugopis pisanie.MP3" by blarz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glass_shattering_and_falling-3ed51915.mp3** — "Glass Shattering and Falling" by 221Beimesche is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glass_shatter_5_wav-522b0218.mp3** — "Glass Shatter 5.wav" by Greg_Surr is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **wooden_entrance_door_close_slam-dd543e1e.mp3** — "Wooden Entrance Door Close Slam" by dav0r is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **door_close-fc2158e3.mp3** — "door_close" by wjtaylor is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **packaging_paper_tear_short_wav-22441eb4.mp3** — "Packaging Paper Tear Short.wav" by afleetingspeck is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **chime_notification-adb6e260.mp3** — "Chime Notification" by Jofae is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **chat_message_6_trade_not_mine_mp3-13524ca2.mp3** — "chat-message-6 trade not mine.mp3" by mickleness is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **handcuffs_metal_lock_02_wav-8bb9422f.mp3** — "handcuffs-metal-lock-02.wav" by Vehicle is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **es_stamp_wav-c154424d.mp3** — "es-stamp.wav" by eddies2000 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **signal_ring_1-5f0244d2.mp3** — "Signal-Ring 1" by Vendarro is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **phone02_j008b_wav-1e5e362c.mp3** — "phone02_j008b.wav" by j008b is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **riser_hit_sfx_044_wav-221b9b39.mp3** — "Riser Hit sfx 044.wav" by AudioPapkin is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **cash_register-deafdf72.mp3** — "Cash register" by MaoDin204 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **cash_register_sound_effect_mp3-59e9bcbc.mp3** — "Cash Register Sound Effect.mp3" by kayliebenson is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sleigh_bells_hit-81ded092.mp3** — "Sleigh bells hit" by Selector is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sleigh_bell_long_01_wav-e41c4083.mp3** — "Sleigh Bell Long 01.wav" by JoshuaPomeroy is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **gleam_glow_sfx_chime_wav-04542d8c.mp3** — "GLEAM-GLOW-SFX-CHIME.wav" by newagesoup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glimmer_wav-bdb80941.mp3** — "Glimmer.wav" by opticaillusions is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **prison_door_closing-0282830b.mp3** — "Prison door closing" by brianbaltar is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **metal_door_slam_heavy_reverb_4-3b4ce90d.mp3** — "Metal Door Slam Heavy Reverb 4" by Sheyvan is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **airplane_flyby-18768104.mp3** — "Airplane flyby" by chungus43A is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **switch_flip_2-2ea35434.mp3** — "Switch Flip #2" by IanStarGem is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **page_turn-ae81dc37.mp3** — "Page Turn" by davidbain is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **airplane_flyby_while_landing-5ebbd0da.mp3** — "Airplane Flyby while Landing" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **air_plane_interior_ambience_loop-d20952f3.mp3** — "Air Plane Interior Ambience Loop" by IanStarGem is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **the_investigator-4acbe1c8.mp3** — "The Investigator" by Victor_Natas is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **dust_and_bones-60a22136.mp3** — "Dust and bones" by Victor_Natas is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **cinematic_piano_trailer_score_piano_only-2c98e336.mp3** — "Cinematic Piano Trailer Score - Piano Only Version.wav" by GregorQuendel is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **dramatic_ambient_mp3-94d4c32a.mp3** — "Dramatic Ambient.mp3" by SoundFlakes is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **cinematic_music_01-7096cc67.mp3** — "Cinematic Music-01" by Michael-DB is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **thriller_documentary_pack_1-7fddc5b5.mp3** — "Thriller Documentary Pack #1" by dekstromoramid is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **film_score-39e0dc99.mp3** — "FILM SCORE" by davidthegreat14 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **hide_my_time-ebd40a24.mp3** — "Hide My Time" by dekstromoramid is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **ominous_criminal_atmosphere-d8be269c.mp3** — "Ominous Criminal Atmosphere" by UNIVERSFIELD is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. · licencia BY (crédito obligatorio)
+- **car_crash_edit_two_aif-6fe536b2.mp3** — "Car Crash Edit Two.aif" by JD_Falotico is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **g26_15_car_crash_and_tire_squeals_wav-4021fa63.mp3** — "G26-15-Car Crash and Tire Squeals.wav" by craigsmith is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sfx_car_screech_2-5f991375.mp3** — "[SFX] car screech 2" by waveplaySFX is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **chrysler_lhs_tire_squeal_02_04_25_2009_w-de4f3e1c.mp3** — "Chrysler LHS tire squeal 02 (04-25-2009).wav" by audible-edge is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_horn_beeps_mp3-eab7cb51.mp3** — "Car Horn Beeps.mp3" by hsaunier10 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_horn-d09313f6.mp3** — "Car Horn" by danlucaz is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_interior_driving_down_road_aiff-9b060ca3.mp3** — "Car Interior Driving Down Road.aiff" by jc144940 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_interior_driving_slow_speed_summer_n-41a367ef.mp3** — "Car interior driving slow speed summer night.wav" by Daphne_in_Wonderland is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_passing_by_wav-32ddca2a.mp3** — "Car passing by.wav" by hinzebeat is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **one_car_passing_by-bcb3560f.mp3** — "One car passing by" by JPBILLINGSLEYJR is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **hazard_lights_2012_toyota_tacoma_wav-5a0253f3.mp3** — "Hazard Lights - 2012 Toyota Tacoma.wav" by alaskajf is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **car_blinker-31d6308f.mp3** — "Car blinker" by Audy_Leonard is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **fluorescent_light_flickering_1_wav-30c2359e.mp3** — "fluorescent light flickering 1.wav" by TemperMode is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **cinematic_bg_atmospheric_0055h_wav-4f19eb05.mp3** — "CINEMATIC BG ATMOSPHERIC #0055H.wav" by metrostock99 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **street_museum_dark_ambient_bgm-6dbee5ce.mp3** — "Street Museum (Dark Ambient BGM)" by ChristmasKrumble666 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **hip_hop_beat_chill_calm_music-6124356e.mp3** — "Hip Hop beat Chill , calm, music" by klaudux is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **bell_beats_wav-384908bc.mp3** — "Bell Beats.wav" by BuytheField is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **free_uplifting_music-ed5e37e7.mp3** — "Free Uplifting Music" by Seth_Makes_Sounds is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **the_corporate_upbeat-031b2262.mp3** — "The Corporate Upbeat" by Soundrider/Dope is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **upbeat_corporate-3b4580e1.mp3** — "Upbeat Corporate" by Soundrider/Dope is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **ruslan_latypov_corporate_music-27bbb433.mp3** — "Ruslan Latypov - Corporate Music" by Ruslan Latypov is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **frees_tech_n_flow-9392e64e.mp3** — "Frees tech n flow" by Delion is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **ayeit_tech-6ba4a942.mp3** — "Ayeit Tech" by A-D-D-F_Toxic is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **wake_up_instrumental_version-769abf67.mp3** — "Wake Up (Instrumental Version)" by Josh Woodward (Instrumental Versions) is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **electronique_beat_hip_hop-d71fa1cd.mp3** — "electronique beat hip hop" by dj beck is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **shimmery_wav-eb7572f4.mp3** — "Shimmery.wav" by opticaillusions is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glittery_glissando_wav-f3041bd6.mp3** — "Glittery Glissando.wav" by opticaillusions is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **crystal_twinkle-957f2cc6.mp3** — "Crystal Twinkle" by LaurenPonder is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **jewel_glitter_wav-545a7fa2.mp3** — "Jewel Glitter.wav" by opticaillusions is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **shimmer-ea94e88f.mp3** — "Shimmer" by adh.dreaming is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **chill_out-20c0faeb.mp3** — "Chill Out" by BrunoXe is licensed under CC BY 2.5. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.5/. · licencia BY (crédito obligatorio)
+- **smooth_transmission_rnb_electronic-53d8a248.mp3** — "Smooth Transmission - Rnb Electronic" by Eddy J is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **strictly_luxury-e8a27571.mp3** — "Strictly Luxury" by Lilly Wolf is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **not_enough_luxury-fdfa68b1.mp3** — "Not Enough Luxury" by J1* is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **imagination-f66a250f.mp3** — "Imagination" by Yakov Golman is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **fit_for_a_king-a146df89.mp3** — "Fit For a King" by Josh Woodward is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/. · licencia BY (crédito obligatorio)
+- **foley_whoosh_clothes_wav-17f53144.mp3** — "Foley_Whoosh_Clothes.wav" by Nox_Sound is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sparkling_star_01_wav-e464d107.mp3** — "Sparkling Star 01.wav" by MATRIXXX_ is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sparkling_star_04_wav-a5669426.mp3** — "Sparkling Star 04.wav" by MATRIXXX_ is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glass_ding_mp3-286c4065.mp3** — "glass_ding.mp3" by hihirex is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glass_ding_toast_with_champagne_glasses-2c15f826.mp3** — "Glass Ding / Toast with champagne glasses" by Breviceps is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **door_handle_open_aif-513265be.mp3** — "Door Handle Open.aif" by RutgerMuller is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **door_opening_wooden-78e775f7.mp3** — "Door Opening (Wooden)" by moviebuffgavin is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **tennis_smash-2901bb68.mp3** — "Tennis smash" by gprosser is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **dog_bark1_wav-67d54080.mp3** — "Dog Bark1.wav" by MisterTood is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **3_popping_pops-fa52a6b1.mp3** — "3 Popping Pops" by wubitog is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **minigolf_putt_right_into_the_hole-e0d99dda.mp3** — "Minigolf putt, right into the hole!" by pfranzen is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **bass_drop-af807b88.mp3** — "Bass Drop" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sub_bass_5_secondsssss_wav-7d760c83.mp3** — "sub bass 5 secondsssss.wav" by uzerx is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **reverse_cymbal_wav-16cb6afc.mp3** — "reverse cymbal.wav" by John Rayson is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **rpeople_revcrash2_wav-8ea16107.mp3** — "Rpeople_RevCrash2.wav" by rhythmpeople is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **iphone_typing_jtc_wav-32d6827f.mp3** — "iPhone_typing_JTC.wav" by jamestcampbell is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **smartphone_typing_gs-11a88459.mp3** — "Smartphone typing (gs)" by gerainsan is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **typing_phone_02_mp3-840c4363.mp3** — "typing_phone_02.mp3" by melliug is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **glass_tap_2-8e2ec086.mp3** — "Glass Tap 2" by CJspellsfish is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **ui_click-d9d9cc52.mp3** — "UI click" by Ranner is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **sfx_ui_button_click-ea9dc47e.mp3** — "SFX UI Button Click" by suntemple is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **menu_scroll_selection_sound-8fdd9c20.mp3** — "Menu Scroll/ Selection Sound" by CS279 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0
+- **ping-66399776.mp3** — "Ping!" by unfa is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. · licencia CC0

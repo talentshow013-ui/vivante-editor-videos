@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editor-videos-pro.local/schemas/decisiones-revision/1",
+  "title": "DecisionesRevision",
+  "description": "Archivo que exporta la página de revisión. No contiene texto de la transcripción. Se aplica todo o nada con `evp revision aplicar`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tipo", "version", "proyecto", "propuesta_id", "huella_propuesta", "decisiones"],
+  "properties": {
+    "tipo": {"type": "string", "const": "evp_decisiones_revision"},
+    "version": {"type": "integer", "const": 1},
+    "proyecto": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"},
+    "propuesta_id": {"type": "string", "pattern": "^e[0-9]{4}$"},
+    "huella_propuesta": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "decisiones": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["corte", "estado"],
+        "properties": {
+          "corte": {"type": "string", "pattern": "^c[0-9]{4}$"},
+          "estado": {"type": "string", "enum": ["aprobado", "rechazado"]}
+        }
+      }
+    }
+  }
+}

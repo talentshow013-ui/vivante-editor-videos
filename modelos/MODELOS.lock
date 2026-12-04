@@ -1,0 +1,198 @@
+{
+  "_formato": "Lista de modelos permitidos. Cada archivo se descarga de huggingface.co/<repo>/resolve/<revision>/<archivo>, se verifica (sha256 si viene de LFS; blob git sha1 si no) y queda en ~/EditorVideosPro/modelos/<id>/ en solo lectura. Solo formatos sin ejecución de código (ggml, safetensors, json). Ver constitución §Seguridad (Modelos) y modelos/descargar.py.",
+  "fecha": "2026-09-28",
+  "modelos": [
+    {
+      "id": "whisper-large-v3-turbo",
+      "repo": "ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "licencia": "MIT",
+      "uso": "transcripción (whisper.cpp, contenedor evp-media)",
+      "archivos": [
+        {
+          "archivo": "ggml-large-v3-turbo.bin",
+          "tamano_bytes": 1624555275,
+          "sha256": "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"
+        }
+      ]
+    },
+    {
+      "id": "silero-vad",
+      "repo": "ggml-org/whisper-vad",
+      "revision": "9ffd54a1e1ee413ddf265af9913beaf518d1639b",
+      "licencia": "MIT",
+      "uso": "detección de voz (VAD de whisper.cpp)",
+      "archivos": [
+        {
+          "archivo": "ggml-silero-v5.1.2.bin",
+          "tamano_bytes": 885098,
+          "sha256": "29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf"
+        }
+      ]
+    },
+    {
+      "id": "wav2vec2-es",
+      "repo": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish",
+      "revision": "80106547eee5065e01618d6588c22c256e8d0e70",
+      "revision_nota": "refs/pr/3 'Adding safetensors variant' de SFconvertbot (conversión oficial de Hugging Face) sobre main@96d7e9b4e4a78af515a3c6d3cee7c0826045d276. Se verifica tensor por tensor contra el pytorch_model.bin de main (verificacion_equivalencia).",
+      "licencia": "Apache-2.0",
+      "uso": "alineación forzada CTC (contenedor evp-alineador)",
+      "archivos": [
+        {
+          "archivo": "model.safetensors",
+          "tamano_bytes": 1261975532,
+          "sha256": "89a23a747328eeef7b8a857c45e54dfbad0833965a01c0734512da45c8259f69"
+        },
+        {
+          "archivo": "config.json",
+          "tamano_bytes": 1531,
+          "git_blob_sha1": "3ec687209ae6eb45b468bd1c548b60af2ea0d047"
+        },
+        {
+          "archivo": "preprocessor_config.json",
+          "tamano_bytes": 262,
+          "git_blob_sha1": "bb3285bc209d674e3f88646bdfd327bfe43b60da"
+        },
+        {
+          "archivo": "vocab.json",
+          "tamano_bytes": 380,
+          "git_blob_sha1": "e857ac9a0fd0439ab4f92aa5a221dc055fb2185f"
+        },
+        {
+          "archivo": "special_tokens_map.json",
+          "tamano_bytes": 85,
+          "git_blob_sha1": "25bc39604f72700b3b8e10bd69bb2f227157edd1"
+        }
+      ],
+      "verificacion_equivalencia": {
+        "referencia_repo": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish",
+        "referencia_revision": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+        "referencia_archivo": "pytorch_model.bin",
+        "referencia_tamano_bytes": 1262101911,
+        "referencia_sha256": "41c110e55d2eac8c79486ad87dbe8f9527ed034fe087a6adf03c891eeba914c1",
+        "metodo": "torch.load(weights_only=True) dentro de evp-alineador con --network none; todos los tensores deben ser idénticos a model.safetensors; luego se borra el .bin",
+        "resultado": {
+          "fecha": "2026-09-27",
+          "iguales": true,
+          "tensores": 424,
+          "distintos": 0,
+          "entorno": "evp-alineador --network none, torch.load(weights_only=True)"
+        }
+      }
+    },
+    {
+      "id": "yunet",
+      "repo": "opencv/face_detection_yunet",
+      "revision": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+      "licencia": "MIT (Shiqi Yu, OpenCV Zoo)",
+      "uso": "detección de caras para el filtro de privacidad (evp-vision)",
+      "archivos": [
+        {
+          "archivo": "face_detection_yunet_2023mar.onnx",
+          "tamano_bytes": 232589,
+          "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+        },
+        {
+          "archivo": "LICENSE",
+          "tamano_bytes": 1085,
+          "git_blob_sha1": "4cdf89a445b7e84d2352700309440f8428be5f71"
+        }
+      ]
+    },
+    {
+      "id": "modnet",
+      "repo": "Xenova/modnet",
+      "revision": "fa2fa546052fba4c08921230a26cc69a333fca12",
+      "licencia": "Apache-2.0 (MODNet, ZHKKKe; conversión ONNX de Xenova)",
+      "uso": "silueta de persona para texto detrás de la persona (evp-vision)",
+      "archivos": [
+        {
+          "archivo": "onnx/model.onnx",
+          "tamano_bytes": 25888640,
+          "sha256": "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9"
+        },
+        {
+          "archivo": "preprocessor_config.json",
+          "tamano_bytes": 365,
+          "git_blob_sha1": "dc007ec5904b57916c35d0314fb12da3a8250f1c"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox",
+      "repo": "ResembleAI/chatterbox",
+      "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+      "licencia": "MIT (Resemble AI; pesos y código)",
+      "uso": "voz base (conds.pt) y codificador de voz (ve) para la narración local en español (evp-voz)",
+      "archivos": [
+        {
+          "archivo": "ve.safetensors",
+          "tamano_bytes": 5695784,
+          "sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+        },
+        {
+          "archivo": "conds.pt",
+          "tamano_bytes": 107374,
+          "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+        }
+      ]
+    },
+    {
+      "id": "chatterbox-es-latam",
+      "repo": "ResembleAI/Chatterbox-Multilingual-es-mx-latam",
+      "revision": "27e595bf2fe7be0533ca299d9afafcde08b7cca7",
+      "licencia": "MIT (Resemble AI; ajuste fino de Chatterbox Multilingual V3 para español latino)",
+      "uso": "narración local en español latino (evp-voz): T3 es-mx-latam + S3Gen v3 + tokenizador",
+      "archivos": [
+        {
+          "archivo": "t3_es_mx_latam.safetensors",
+          "tamano_bytes": 2143990280,
+          "sha256": "c66c4517f11c2b35a56e28615c0689deb864cbc411e329552223bbd0a6a063f8"
+        },
+        {
+          "archivo": "s3gen_v3.safetensors",
+          "tamano_bytes": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "archivo": "grapheme_mtl_merged_expanded_v1.json",
+          "tamano_bytes": 69989,
+          "git_blob_sha1": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df"
+        },
+        {
+          "archivo": "README.md",
+          "tamano_bytes": 2281,
+          "git_blob_sha1": "a4b3c4f411c6b70c049c7f7b4799c1f6a150dddd"
+        }
+      ]
+    },
+    {
+      "id": "earshot/hf/models--laion--larger_clap_general/snapshots/16c8cc3159a3c8a31e8ff5ef1f66b0d9ab3667db",
+      "repo": "laion/larger_clap_general",
+      "revision": "16c8cc3159a3c8a31e8ff5ef1f66b0d9ab3667db",
+      "licencia": "Apache-2.0",
+      "uso": "earshot: escuchar/describir sonido (CLAP), contenedor evp-sonido · ADR-0012",
+      "archivos": [
+        {
+          "archivo": "model.safetensors",
+          "tamano_bytes": 776327440,
+          "sha256": "c3d0e564a97cb5eccea412f11d5c51c8a1ccceb80c51e3c6957bb5a796b423b6"
+        }
+      ]
+    },
+    {
+      "id": "earshot/hf/models--MIT--ast-finetuned-audioset-10-10-0.4593/snapshots/f826b80d28226b62986cc218e5cec390b1096902",
+      "repo": "MIT/ast-finetuned-audioset-10-10-0.4593",
+      "revision": "f826b80d28226b62986cc218e5cec390b1096902",
+      "licencia": "BSD-3-Clause",
+      "uso": "earshot: etiquetas AudioSet (AST), contenedor evp-sonido · ADR-0012",
+      "archivos": [
+        {
+          "archivo": "model.safetensors",
+          "tamano_bytes": 346404948,
+          "sha256": "ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d"
+        }
+      ]
+    }
+  ]
+}

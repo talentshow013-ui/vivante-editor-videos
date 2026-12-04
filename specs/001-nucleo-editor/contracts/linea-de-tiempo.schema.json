@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editor-videos-pro.local/schemas/linea-de-tiempo/1.0.0",
+  "title": "LineaTiempo",
+  "description": "Fuente de verdad de un proyecto del Editor de Videos Pro (constitución, principio III). Tiempos en segundos. Los de clips y cortes son tiempos de ORIGEN, relativos al medio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "esquema_version",
+    "proyecto_id",
+    "version",
+    "fps",
+    "resolucion",
+    "frecuencia_audio_hz",
+    "pistas",
+    "cortes",
+    "anclas"
+  ],
+  "properties": {
+    "esquema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "proyecto_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num",
+        "den"
+      ],
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "den": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "resolucion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ancho",
+        "alto"
+      ],
+      "properties": {
+        "ancho": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "alto": {
+          "type": "integer",
+          "minimum": 16
+        }
+      }
+    },
+    "frecuencia_audio_hz": {
+      "type": "integer",
+      "const": 48000
+    },
+    "pistas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Pista"
+      }
+    },
+    "cortes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Corte"
+      }
+    },
+    "anclas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Ancla"
+      }
+    }
+  },
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Tiempo": {
+      "type": "number",
+      "minimum": 0
+    },
+    "Origen": {
+      "type": "string",
+      "enum": [
+        "usuario",
+        "agente"
+      ]
+    },
+    "Pista": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "clips"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^p[0-9]{3}$"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "video",
+            "audio",
+            "musica",
+            "graficos",
+            "subtitulos"
+          ]
+        },
+        "clips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Clip"
+          }
+        }
+      }
+    },
+    "Clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "medio_id",
+        "entrada_s",
+        "salida_s",
+        "orden",
+        "origen",
+        "bloqueado"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^k[0-9]{4}$"
+        },
+        "medio_id": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "entrada_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "salida_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "orden": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "bloqueado": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Corte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "clip_id",
+        "inicio_s",
+        "fin_s",
+        "inicio_ajustado_s",
+        "fin_ajustado_s",
+        "inicio_audio_s",
+        "fin_audio_s",
+        "ajuste",
+        "motivo",
+        "confianza",
+        "origen",
+        "estado",
+        "bloqueado"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^c[0-9]{4}$"
+        },
+        "clip_id": {
+          "type": "string",
+          "pattern": "^k[0-9]{4}$"
+        },
+        "inicio_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "fin_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "inicio_ajustado_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "fin_ajustado_s": {
+          "$ref": "#/$defs/Tiempo"
+        },
+        "inicio_audio_s": {
+          "$ref": "#/$defs/Tiempo",
+          "description": "Borde de audio exacto (puede caer entre cuadros; el tramo entre el borde de video y el de audio se silencia)."
+        },
+        "fin_audio_s": {
+          "$ref": "#/$defs/Tiempo",
+          "description": "Borde de audio exacto."
+        },
+        "ajuste": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "motivo",
+            "delta_inicio_s",
+            "delta_fin_s"
+          ],
+          "properties": {
+            "motivo": {
+              "type": "string",
+              "enum": [
+                "sin_ajuste",
+                "limite_palabra",
+                "silencio",
+                "rejilla_cuadros",
+                "limite_clip"
+              ]
+            },
+            "delta_inicio_s": {
+              "type": "number"
+            },
+            "delta_fin_s": {
+              "type": "number"
+            }
+          }
+        },
+        "motivo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "categoria",
+            "texto"
+          ],
+          "properties": {
+            "categoria": {
+              "type": "string",
+              "enum": [
+                "silencio",
+                "muletilla",
+                "retoma",
+                "falso_arranque",
+                "contenido",
+                "duracion",
+                "otro"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        },
+        "confianza": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "origen": {
+          "$ref": "#/$defs/Origen"
+        },
+        "estado": {
+          "type": "string",
+          "enum": [
+            "candidato",
+            "aprobado",
+            "rechazado"
+          ]
+        },
+        "candidato_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^cand[0-9]{4}$"
+        },
+        "bloqueado": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Ancla": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo_elemento",
+        "elemento_ref",
+        "objetivo",
+        "desplazamiento_s"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^a[0-9]{4}$"
+        },
+        "tipo_elemento": {
+          "type": "string",
+          "enum": [
+            "subtitulo",
+            "grafico",
+            "efecto",
+            "marcador"
+          ]
+        },
+        "elemento_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objetivo": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "palabra_id"
+              ],
+              "properties": {
+                "palabra_id": {
+                  "type": "string",
+                  "pattern": "^w[0-9]{6}$"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "medio_id",
+                "tiempo_origen_s"
+              ],
+              "properties": {
+                "medio_id": {
+                  "$ref": "#/$defs/Sha256"
+                },
+                "tiempo_origen_s": {
+                  "$ref": "#/$defs/Tiempo"
+                }
+              }
+            }
+          ]
+        },
+        "desplazamiento_s": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

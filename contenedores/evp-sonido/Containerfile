@@ -1,0 +1,105 @@
+# evp-sonido — diseño sonoro con «oídos» (ADR-0012):
+#   · earshot (Leonxlnx/earshot, MIT, commit fijado) → describe, encuentra, compara y califica sonido (CLAP + AST, CPU)
+#   · real-sfx (Clipwing/skills, MIT; sonidos uisfx CC0, commit fijado) → pone cada efecto en su cuadro y mezcla
+#   · FFmpeg 9.0.2 compilado SIN red (igual que evp-media) + drawtext + rubberband (los usa real-sfx)
+# Se construye con red (paso de instalación) y se ejecuta SIEMPRE con --network none, --read-only, usuario 1000.
+# Los modelos NO van en la imagen: se montan en solo lectura desde modelos/earshot (revisiones fijadas, safetensors).
+# El módulo llm de earshot (sube audio a Google Gemini) queda inutilizable: sin red y sin claves en el entorno.
+
+ARG DEBIAN_BASE=docker.io/library/debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a
+ARG PYTHON_BASE=docker.io/library/python:3.12-slim-trixie@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+
+FROM ${DEBIAN_BASE} AS build
+
+ARG FFMPEG_VERSION=9.0.2
+ARG FFMPEG_SHA256=8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+ARG FFMPEG_KEY_FPR=FCF986EA15E6E293A5644F10B4322F04D67658D8
+ARG EARSHOT_COMMIT=4ac3d2ac2b151e1c23376f9ce7f3047a17050013
+ARG CLIPWING_COMMIT=edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg xz-utils git build-essential pkg-config nasm \
+      zlib1g-dev libfreetype-dev libharfbuzz-dev libfribidi-dev libsoxr-dev librubberband-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY ffmpeg-release-key.asc /src/ffmpeg-release-key.asc
+
+# FFmpeg: descarga + SHA-256 fijado + firma GPG con la huella fijada (misma verificación que evp-media).
+RUN curl -sSfL --retry 6 --retry-all-errors --retry-delay 5 -O "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+ && curl -sSfL --retry 6 --retry-all-errors --retry-delay 5 -O "https://ffmpeg.org/releases/ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" \
+ && echo "${FFMPEG_SHA256}  ffmpeg-${FFMPEG_VERSION}.tar.xz" | sha256sum -c - \
+ && export GNUPGHOME="$(mktemp -d)" \
+ && gpg --batch --import /src/ffmpeg-release-key.asc \
+ && gpg --batch --with-colons --fingerprint | grep -q "^fpr:::::::::${FFMPEG_KEY_FPR}:" \
+ && gpg --batch --verify "ffmpeg-${FFMPEG_VERSION}.tar.xz.asc" "ffmpeg-${FFMPEG_VERSION}.tar.xz" \
+ && tar -xJf "ffmpeg-${FFMPEG_VERSION}.tar.xz"
+
+WORKDIR /src/ffmpeg-${FFMPEG_VERSION}
+RUN ./configure \
+      --prefix=/opt/evp \
+      --enable-gpl \
+      --disable-network \
+      --disable-protocols --enable-protocol=file,pipe \
+      --disable-autodetect \
+      --disable-doc --disable-ffplay --disable-debug \
+      --enable-zlib --enable-libfreetype --enable-libharfbuzz --enable-libfribidi \
+      --enable-libsoxr --enable-librubberband \
+ && make -j"$(nproc)" \
+ && make install \
+ && for b in ffmpeg ffprobe; do ldd "/opt/evp/bin/$b"; done \
+      | awk '/=> \//{print $3}' | sort -u | xargs -r readlink -f | sort -u \
+      | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u > /opt/evp/paquetes-runtime.txt \
+ && test -s /opt/evp/paquetes-runtime.txt
+
+# Código de terceros: commit exacto verificado; solo se copian las carpetas que se usan.
+WORKDIR /src
+RUN git init -q earshot && git -C earshot fetch -q --depth 1 https://github.com/Leonxlnx/earshot.git "${EARSHOT_COMMIT}" \
+ && git -C earshot -c advice.detachedHead=false checkout -q FETCH_HEAD \
+ && test "$(git -C earshot rev-parse HEAD)" = "${EARSHOT_COMMIT}" \
+ && git init -q clipwing && git -C clipwing fetch -q --depth 1 https://github.com/Clipwing/skills.git "${CLIPWING_COMMIT}" \
+ && git -C clipwing -c advice.detachedHead=false checkout -q FETCH_HEAD \
+ && test "$(git -C clipwing rev-parse HEAD)" = "${CLIPWING_COMMIT}" \
+ && mkdir -p /opt/terceros \
+ && cp -r earshot/earshot /opt/terceros/earshot && cp earshot/LICENSE /opt/terceros/earshot/LICENSE \
+ && cp -r clipwing/skills/real-sfx /opt/terceros/real-sfx \
+ && rm -rf /opt/terceros/real-sfx/tests /opt/terceros/real-sfx/evals \
+ && echo "earshot ${EARSHOT_COMMIT}; Clipwing/skills ${CLIPWING_COMMIT}" > /opt/terceros/versiones.txt
+
+
+FROM ${PYTHON_BASE} AS runtime
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+COPY --from=build /opt/evp /opt/evp
+COPY --from=build /opt/terceros /opt/terceros
+COPY requirements.txt /app/requirements.txt
+COPY sonido.sh /usr/local/bin/sonido
+
+RUN apt-get update \
+ && xargs -r -a /opt/evp/paquetes-runtime.txt apt-get install -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && ln -s /opt/evp/bin/ffmpeg /usr/local/bin/ffmpeg \
+ && ln -s /opt/evp/bin/ffprobe /usr/local/bin/ffprobe \
+ && pip install --require-hashes --no-deps --only-binary=:all: \
+      --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu \
+      -r /app/requirements.txt \
+ && useradd --uid 1000 --create-home --shell /usr/sbin/nologin evp \
+ && chmod 0755 /usr/local/bin/sonido \
+ && ffmpeg -hide_banner -version >/dev/null \
+ && ! ffmpeg -hide_banner -protocols 2>/dev/null | grep -qE '^ +(https?|tcp|udp|rtmp|rtsp|ftp)$' \
+ && ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' drawtext ' \
+ && ffmpeg -hide_banner -filters 2>/dev/null | grep -q ' rubberband ' \
+ && PYTHONPATH=/opt/terceros python -c "import earshot, torch, transformers, librosa; print('earshot ok', torch.__version__)" \
+ && python -m compileall -q /opt/terceros
+
+# Sin red de verdad: los modelos se leen solo de la caché montada; telemetría apagada.
+ENV PYTHONPATH=/opt/terceros \
+    HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 \
+    EARSHOT_HOME=/salida/.earshot EARSHOT_THREADS=6 \
+    REAL_SFX_CONFIG=/salida/.real-sfx/config.json REAL_SFX_INDEX=/salida/.real-sfx/library_index.json \
+    MPLCONFIGDIR=/tmp/mpl NUMBA_CACHE_DIR=/tmp/numba
+USER 1000:1000
+WORKDIR /salida
+ENTRYPOINT ["/usr/local/bin/sonido"]

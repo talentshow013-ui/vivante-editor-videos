@@ -1,0 +1,39 @@
+# entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# claves: NUNCA en git
+.env
+.env.*
+*.pem
+*.key
+
+# carpetas de trabajo de EVP_HOME (~/EditorVideosPro): proyectos, descargas, modelos
+/cache/
+/tmp/
+/terceros/
+/clientes/
+/recursos/
+/demo/
+/lecciones.json
+/modelos/*/
+
+# material del cliente y de pacientes: nunca se sube (solo la estructura de carpetas)
+/MATERIAL/1_VIDEOS_ENTREGADOS/*
+/MATERIAL/2_IMAGENES_IA/*
+/MATERIAL/3_CRUDOS/*
+/MATERIAL/4_LOGOS/*
+/MATERIAL/6_REFERENCIAS/*
+!/MATERIAL/*/.gitkeep
+
+# letras que baja el instalador (licencias de terceros)
+/herramientas/motion_kit/plantilla/comp/*.otf
+/herramientas/motion_kit/plantilla/comp/*.ttf
+/herramientas/motion_kit/plantilla/comp/Inter-LICENSE.txt
+
+# pruebas generadas
+/tests/fixtures/salida/

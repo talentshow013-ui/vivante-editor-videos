@@ -1,0 +1,58 @@
+[project]
+name = "evp"
+version = "0.1.0"
+description = "Editor de Videos Pro — núcleo: proyectos, ingesta, transcripción, línea de tiempo, render y verificación (todo local)."
+requires-python = "==3.12.*"
+dependencies = [
+    "pydantic==2.13.5",
+    "numpy==2.5.3",
+]
+
+[project.scripts]
+evp = "evp.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.16.9",
+]
+higgsfield = [
+    "higgsfield-client==0.2.0",
+    "python-dotenv==1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+# Solo el índice oficial; nada de índices extra.
+index-url = "https://pypi.org/simple"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "contenedor: requiere apple/container activo con las imágenes evp-* construidas",
+    "lento: pruebas de rendimiento o de larga duración",
+    "muy_lento: mediciones de más de 20 minutos (4K)",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S"]
+ignore = [
+    "S101",  # assert en tests
+    "S603",  # subprocess sin shell: permitido; el shell=True sí está prohibido (S602/S604)
+    "S607",  # rutas parciales de ejecutables del sistema (container, sandbox-exec) controladas
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "E501"]
+"src/evp/edicion/revision.py" = ["E501"]  # CSS y JS de la página embebidos como texto
+"src/evp/graficos/composicion.py" = ["E501"]  # CSS y JS de la composición embebidos como texto
+"src/evp/plantillas/catalogo.py" = ["E501"]  # textos de los beat sheets (datos de conocimiento/04)

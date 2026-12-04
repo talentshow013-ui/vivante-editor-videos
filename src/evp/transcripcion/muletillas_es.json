@@ -1,0 +1,10 @@
+{
+  "_nota": "Catálogo editable de muletillas del español (Colombia/Latinoamérica). Solo se proponen candidatos; nunca se corta automáticamente.",
+  "disfluencias_regex": "^(e+h+|e+m+|e+h+m+|m{2,}|h+m+|mm+h*)$",
+  "este_regex": "^es+te+$",
+  "funcionales_tras_este": ["lo", "que", "eh", "em", "mm", "mmm", "pues", "o", "bueno", "como", "entonces", "digamos"],
+  "con_pausa_o_coma": ["pues", "digamos", "tipo", "osea", "entonces"],
+  "iniciales": ["bueno", "pues", "entonces"],
+  "coletillas": ["si", "cierto", "vale", "no", "ok", "listo"],
+  "bigramas": [["o", "sea"], ["me", "entiendes"], ["o", "sea", "que"]]
+}

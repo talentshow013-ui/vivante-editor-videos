@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Iteria v07 · Edición con IA</title>
+<style>
+@font-face{font-family:"SFB";src:url("SFBold.otf")}@font-face{font-family:"SFM";src:url("SFMedium.otf")}@font-face{font-family:"ISI";src:url("InstrumentSerif-Italic.ttf")}
+:root{--rojo:#FF2B3A;--neural:#00E5CB;--syn:#7B5EA7;--cla:#FFFFFF;--cos:#0A0A1A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.capa{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.esc{display:none}
+/* vidrio Apple */
+.vid{position:absolute;border-radius:34px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;overflow:hidden}
+.vid .ce{font:24px/1 "SFM";letter-spacing:.14em;opacity:.55;margin:30px 34px 0}
+.vid .ti{font:56px/.95 "SFB";letter-spacing:-.04em;margin:10px 34px 18px}
+.fila{position:relative;margin:0 22px 14px;height:84px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);display:flex;align-items:center;padding:0 22px;gap:18px}
+.fila .n{font:24px/1 "SFM";opacity:.5;width:34px}
+.fila .tx{font:36px/1 "SFM";letter-spacing:-.025em;flex:1}
+.fila img{width:46px;height:46px;object-fit:contain}
+.fila svg{width:48px;height:48px}
+.cont .big{font:150px/.9 "SFB";letter-spacing:-.06em;margin:4px 34px 0}
+.cont .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);margin:18px 34px 0;overflow:hidden}
+.cont .bar i{display:block;height:100%;width:0;border-radius:8px}
+.cont .pie{font:24px/1 "SFM";letter-spacing:.14em;opacity:.5;margin:14px 34px 0}
+/* subtítulos */
+.fr{position:absolute;white-space:nowrap}
+.ln{display:block;line-height:.8;margin-top:-.14em}
+.ln:first-child{margin-top:0}
+.w.e{overflow:visible}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em .05em .18em;margin:-.1em 0 -.18em}
+.w>span{display:inline-block}
+.p{font:62px/1 "SFM";letter-spacing:-.04em}
+.g{font:158px/.84 "SFB";letter-spacing:-.06em}
+.e{font:196px/.76 "ISI";letter-spacing:-.025em;color:var(--neural)}
+.r{font:158px/.84 "SFB";letter-spacing:-.06em;color:var(--rojo)}
+.fr.claro{color:#fff}.fr.claro .p,.fr.claro .g,.fr.claro .r{text-shadow:0 0 40px rgba(0,0,0,.6),0 6px 22px rgba(0,0,0,.65)}.fr.claro .e{text-shadow:0 0 34px rgba(0,0,0,.85),0 0 70px rgba(0,229,203,.25)}
+.barra{display:block;height:10px;border-radius:10px;background:var(--neural);margin-top:16px;width:0;box-shadow:0 0 24px rgba(0,229,203,.6)}
+.fr.osc{color:var(--cos)}
+.chip{position:absolute;padding:20px 32px;border-radius:999px;background:var(--cos);color:#fff;font:44px/1 "SFB";letter-spacing:-.03em;white-space:nowrap}
+.tras{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+#flash{background:#fff;opacity:0}
+#lc{}
+#vin{background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+</style></head><body>

@@ -1,0 +1,49 @@
+# evp-voz — narración en español latino (Chatterbox Multilingual + ajuste fino es-mx-latam, MIT) en CPU.
+# Se construye con red (paso de instalación) y se ejecuta SIEMPRE con --network none.
+# - Dependencias exactas con hashes (requirements.txt exportado de uv.lock), instaladas con --no-deps.
+# - torch SOLO desde el índice CPU oficial de PyTorch; el hash fija el artefacto exacto.
+# - El código de Chatterbox va incorporado (terceros/, commit 5de7a54 auditado, hash git por archivo): NO se instala
+#   chatterbox-tts de PyPI (fija torch 2.6, transformers 5.2, diffusers 0.29 y gradio 6.8, con avisos).
+# - torchaudio y omegaconf se sustituyen por módulos mínimos propios (sustitutos/): torchaudio exige un torch con
+#   CVE-2025-3000 y omegaconf un antlr4 sin rueda binaria. pkg_resources (lo usa resemble-perth 1.0.1) ya no viene en
+#   setuptools seguro: también va sustituido.
+# - Pesos: se montan en solo lectura desde ~/EditorVideosPro/modelos (safetensors verificados por SHA-256).
+
+ARG PYTHON_BASE=docker.io/library/python:3.12-slim-trixie@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+
+FROM ${PYTHON_BASE}
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY requirements.txt /app/requirements.txt
+RUN pip install --require-hashes --no-deps --only-binary=:all: \
+      --index-url https://pypi.org/simple \
+      --extra-index-url https://download.pytorch.org/whl/cpu \
+      -r /app/requirements.txt \
+ && useradd --uid 1000 --create-home --shell /usr/sbin/nologin evp
+
+COPY terceros/src/chatterbox /app/chatterbox
+COPY terceros/LICENSE /app/chatterbox/LICENSE
+COPY sustitutos/torchaudio /app/torchaudio
+COPY sustitutos/omegaconf /app/omegaconf
+COPY sustitutos/pkg_resources /app/pkg_resources
+COPY voz.py /app/voz.py
+
+# Sin red en runtime: todo offline y sin telemetría; carga de pesos segura; numba sin caché en disco (read-only).
+ENV PYTHONPATH=/app \
+    HF_HUB_OFFLINE=1 \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    DIFFUSERS_OFFLINE=1 \
+    TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 \
+    DO_NOT_TRACK=1 \
+    NUMBA_CACHE_DIR=/tmp/numba \
+    HOME=/tmp \
+    OMP_NUM_THREADS=8
+
+USER 1000:1000
+WORKDIR /tmp
+ENTRYPOINT ["python", "/app/voz.py"]

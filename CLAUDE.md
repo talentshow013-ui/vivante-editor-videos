@@ -1,0 +1,32 @@
+# Editor de Videos Pro · Vivante Medicina Estética: reglas del repositorio
+
+- **Para quién es:** Vivante Medicina Estética (Barranquilla). El agente edita SUS reels con el estilo que ya aprobaron. Su ficha está en `.claude/skills/motion-pro/clientes/vivante.md`: colores, letra, lo que les gusta y lo que no. Léela antes de cualquier video.
+- **«Vamos a editar un video de Vivante»** = skill `motion-pro` (la puerta: proceso y control de entrega) + skill `reel-impacto`, que es LA receta aprobada (video «Ultrahifu» v4).
+  - Se arranca COPIANDO el código del video base aprobado, `herramientas/motion_kit/biblioteca/vivante-hifu/`.
+  - El último video es `biblioteca/vivante-duoage/`, con la pila pegada, la tarjeta de vidrio con círculo, el latigazo y la esfera que nace de la boca.
+  - El estudio de sus referencias está en `biblioteca/estudio_vivante/BIBLIA_VIVANTE.md`.
+- **Las skills de oficio** (cada una manda sobre UN tema):
+  - `subtitulos`: qué texto va, con qué letra, dónde y cuándo;
+  - `efectos-texto`: cómo llega, vive y se va el texto. Regla central: todo texto llega y se va con viaje;
+  - `motion-graficos`: lo que se muestra (tarjetas, íconos, fotos, imágenes IA);
+  - `camara-after-effects`: la toma (zooms, transiciones, luz, color, render);
+  - `sonido`: todo lo que se oye y sus controles.
+- **`arsenal`:** 577 técnicas medidas en referencias (receta en números, para qué sirven, si están en el kit). Se consulta al planear y se proponen 3–4 por video desde el plan, como MOMENTOS visibles (≥ 1,5 s), no detalles de 5 cuadros.
+- **Qué manda si algo choca:** el video aprobado de Vivante → la corrección más reciente del cliente → sus palabras → la skill dueña del tema → los estudios. Nunca «mejorar» un estándar aprobado sin preguntar.
+- **La constitución manda:** `.specify/memory/constitution.md`.
+- **Seguridad (no negociable):**
+  - todo el procesamiento de medios corre en un contenedor SIN red: apple/container en Mac con chip Apple, Docker con `--network none` en Windows/WSL y Mac Intel (ADR-0015);
+  - dependencias con versión exacta y huella (`uv.lock`, `contenedores/*`, `modelos/*.lock`, `deps/`);
+  - nada de `shell=True`, `eval`, `pickle`, `verify=False` ni servidores en `0.0.0.0`;
+  - las claves (Higgsfield, etc.) van en `.env` local y NUNCA en git;
+  - toda excepción va en `docs/adr/`.
+- **Imágenes con IA:** solo para ilustrar (piel, ambiente). Nunca una foto «después» inventada de un paciente, ni la cara de una persona real generada.
+- **Material del cliente y de pacientes:** vive en `MATERIAL/` (fuera de git). Nunca se sube a ningún lado.
+- **Lo que NO viene en este paquete y por qué** (ADR-0016):
+  - **SF Pro:** licencia de Apple. Se usa Inter Display, o SF Pro si el Mac ya la tiene.
+  - **Los sonidos de un paquete comprado:** licencia de un solo comprador. Se reemplazaron por sonidos CC0 con los mismos nombres, en `MATERIAL/5_RECURSOS/efectos_sonido/roles/`.
+  - **Las piezas de cámara de ese paquete:** se reescribieron como código propio en `herramientas/motion_kit/componentes/recetas_camara.js`.
+- **Referencias a «memoria: …» dentro de las skills:** son notas del estudio original y no vienen. Lo importante ya está escrito en las skills.
+- **Pruebas:** `uv run pytest tests/unit tests/contract` (rápidas).
+- **Git:** no hacer commits salvo que el usuario lo pida.
+- **Comunicación:** en español (también las descripciones de cada herramienta), corto y claro: primero la conclusión y después pocos puntos.

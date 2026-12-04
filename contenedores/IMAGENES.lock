@@ -1,0 +1,60 @@
+{
+  "_formato": "Imágenes base (fijadas por digest en los Containerfile) y construidas (digest registrado por `evp entorno construir-imagenes`). evp solo ejecuta imágenes cuyo digest coincide con este archivo. Campo `motor`: si falta, la entrada es de apple/container (digest de `container image inspect`); \"docker\" = motor Docker de Windows/WSL2 y Mac Intel (ADR-0015; digest = Id de `docker image inspect`, con su `plataforma`). Cada motor tiene sus propias entradas.",
+  "bases": [
+    {
+      "nombre": "docker.io/library/debian:trixie-slim",
+      "digest": "sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a",
+      "creada": "2026-09-18"
+    },
+    {
+      "nombre": "docker.io/library/python:3.12-slim-trixie",
+      "digest": "sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f",
+      "creada": "2026-09-19"
+    }
+  ],
+  "construidas": [
+    {
+      "nombre": "evp-media",
+      "referencia": "evp.invalid/evp-media:0.1.0",
+      "digest": "sha256:5e941b7e00379d0a359752ca4472b3d1b00efad6753423404cdad55793442ee6",
+      "fecha": "2026-09-27",
+      "receta_sha256": "fd1747b395bb7c6a09144f43ec18e96aa0fb919f2ed8d8cea21a09f97559b845"
+    },
+    {
+      "nombre": "evp-alineador",
+      "referencia": "evp.invalid/evp-alineador:0.1.0",
+      "digest": "sha256:56c460a9f9cd8d36572a928d9e71bfe8919c5eaa824750279fcab840cd65c14d",
+      "fecha": "2026-09-27",
+      "receta_sha256": "986183a529b044d4394506bd14e015025ebb48913aaff4b75564d7a949138ec5"
+    },
+    {
+      "nombre": "evp-motion",
+      "referencia": "evp.invalid/evp-motion:0.1.0",
+      "digest": "sha256:b7dc6c2523f8da7bd7a174f1f6af4c3cb05a8d139c0ee670defb0005c2513aea",
+      "fecha": "2026-09-28",
+      "receta_sha256": "b4f2de771d083afafaaba17da7ac1146fe55d1d52474c39657dd364ad9b0bee3",
+      "chromium_sandbox": true
+    },
+    {
+      "nombre": "evp-vision",
+      "referencia": "evp.invalid/evp-vision:0.1.0",
+      "digest": "sha256:e691a811a58edec9ae59b2f9de641245a0df0f4c0d8d522dabb2334bdab47eb2",
+      "fecha": "2026-09-28",
+      "receta_sha256": "231fd9d366e2635136c1edd9e393a88ecadf788bff7602406c088cf23a766ca1"
+    },
+    {
+      "nombre": "evp-voz",
+      "referencia": "evp.invalid/evp-voz:0.1.0",
+      "digest": "sha256:72d665cc186eed3997420dcdf6a061e91532b1fcdaa8c30d89b6dc525d0d07a7",
+      "fecha": "2026-09-28",
+      "receta_sha256": "7105590d68e7b7115c1918f06a920a03f8057471618a93bc0dc963a71263226c"
+    },
+    {
+      "nombre": "evp-sonido",
+      "referencia": "evp.invalid/evp-sonido:0.1.0",
+      "digest": "sha256:a6a95d2e0b23538412acef6051433543ae59f283d6d5b23db9d251cbe703664e",
+      "fecha": "2026-11-11",
+      "receta_sha256": "e60e813f4a80008a49d71dc2c7e841a212bbd65fe371339988d1258f0e0ff96e"
+    }
+  ]
+}

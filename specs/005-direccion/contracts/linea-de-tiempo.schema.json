@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editor-videos-pro.local/schemas/linea-de-tiempo/1.4.0",
+  "title": "LineaTiempo",
+  "description": "Fuente de verdad de un proyecto del Editor de Videos Pro (constitución, principio III), esquema 1.4.0 (fase 5: velo de contraste automático en motion). Acepta documentos 1.0.0–1.3.0 y los guarda como 1.4.0.",
+  "$defs": {
+    "Ajuste": {
+      "additionalProperties": false,
+      "properties": {
+        "motivo": {
+          "enum": [
+            "sin_ajuste",
+            "limite_palabra",
+            "silencio",
+            "rejilla_cuadros",
+            "limite_clip"
+          ],
+          "title": "Motivo",
+          "type": "string"
+        },
+        "delta_inicio_s": {
+          "title": "Delta Inicio S",
+          "type": "number"
+        },
+        "delta_fin_s": {
+          "title": "Delta Fin S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "motivo",
+        "delta_inicio_s",
+        "delta_fin_s"
+      ],
+      "title": "Ajuste",
+      "type": "object"
+    },
+    "AjustesAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "cadena_voz": {
+          "default": "natural",
+          "enum": [
+            "ninguna",
+            "natural",
+            "limpieza"
+          ],
+          "title": "Cadena Voz",
+          "type": "string"
+        },
+        "room_tone": {
+          "default": true,
+          "title": "Room Tone",
+          "type": "boolean"
+        },
+        "fundido_ms": {
+          "default": 10.0,
+          "maximum": 30,
+          "minimum": 5,
+          "title": "Fundido Ms",
+          "type": "number"
+        }
+      },
+      "title": "AjustesAudio",
+      "type": "object"
+    },
+    "Ancla": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^a[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo_elemento": {
+          "enum": [
+            "subtitulo",
+            "grafico",
+            "efecto",
+            "marcador"
+          ],
+          "title": "Tipo Elemento",
+          "type": "string"
+        },
+        "elemento_ref": {
+          "minLength": 1,
+          "title": "Elemento Ref",
+          "type": "string"
+        },
+        "objetivo": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjetivoPalabra"
+            },
+            {
+              "$ref": "#/$defs/ObjetivoTiempo"
+            }
+          ],
+          "title": "Objetivo"
+        },
+        "desplazamiento_s": {
+          "title": "Desplazamiento S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "tipo_elemento",
+        "elemento_ref",
+        "objetivo",
+        "desplazamiento_s"
+      ],
+      "title": "Ancla",
+      "type": "object"
+    },
+    "Clip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^k[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "medio_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Medio Id",
+          "type": "string"
+        },
+        "entrada_s": {
+          "minimum": 0,
+          "title": "Entrada S",
+          "type": "number"
+        },
+        "salida_s": {
+          "minimum": 0,
+          "title": "Salida S",
+          "type": "number"
+        },
+        "orden": {
+          "minimum": 0,
+          "title": "Orden",
+          "type": "integer"
+        },
+        "origen": {
+          "enum": [
+            "usuario",
+            "agente"
+          ],
+          "title": "Origen",
+          "type": "string"
+        },
+        "bloqueado": {
+          "title": "Bloqueado",
+          "type": "boolean"
+        },
+        "split_s": {
+          "default": 0.0,
+          "description": "J/L al ENTRAR en este clip: <0 el audio entra antes, >0 después",
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Split S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "medio_id",
+        "entrada_s",
+        "salida_s",
+        "orden",
+        "origen",
+        "bloqueado"
+      ],
+      "title": "Clip",
+      "type": "object"
+    },
+    "Corte": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^c[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "clip_id": {
+          "pattern": "^k[0-9]{4}$",
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "inicio_s": {
+          "minimum": 0,
+          "title": "Inicio S",
+          "type": "number"
+        },
+        "fin_s": {
+          "minimum": 0,
+          "title": "Fin S",
+          "type": "number"
+        },
+        "inicio_ajustado_s": {
+          "description": "borde de VIDEO (rejilla de cuadros)",
+          "minimum": 0,
+          "title": "Inicio Ajustado S",
+          "type": "number"
+        },
+        "fin_ajustado_s": {
+          "description": "borde de VIDEO (rejilla de cuadros)",
+          "minimum": 0,
+          "title": "Fin Ajustado S",
+          "type": "number"
+        },
+        "inicio_audio_s": {
+          "description": "borde de AUDIO exacto (hueco entre palabras)",
+          "minimum": 0,
+          "title": "Inicio Audio S",
+          "type": "number"
+        },
+        "fin_audio_s": {
+          "description": "borde de AUDIO exacto (hueco entre palabras)",
+          "minimum": 0,
+          "title": "Fin Audio S",
+          "type": "number"
+        },
+        "ajuste": {
+          "$ref": "#/$defs/Ajuste"
+        },
+        "motivo": {
+          "$ref": "#/$defs/Motivo"
+        },
+        "confianza": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confianza",
+          "type": "number"
+        },
+        "origen": {
+          "enum": [
+            "usuario",
+            "agente"
+          ],
+          "title": "Origen",
+          "type": "string"
+        },
+        "estado": {
+          "enum": [
+            "candidato",
+            "aprobado",
+            "rechazado"
+          ],
+          "title": "Estado",
+          "type": "string"
+        },
+        "candidato_id": {
+          "anyOf": [
+            {
+              "pattern": "^cand[0-9]{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidato Id"
+        },
+        "bloqueado": {
+          "title": "Bloqueado",
+          "type": "boolean"
+        },
+        "split_s": {
+          "default": 0.0,
+          "description": "J/L: desfase de la transición de audio (<0 J, >0 L, 0 recto)",
+          "maximum": 0.5,
+          "minimum": -0.5,
+          "title": "Split S",
+          "type": "number"
+        },
+        "propuesta_id": {
+          "anyOf": [
+            {
+              "pattern": "^e[0-9]{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propuesta Id"
+        }
+      },
+      "required": [
+        "id",
+        "clip_id",
+        "inicio_s",
+        "fin_s",
+        "inicio_ajustado_s",
+        "fin_ajustado_s",
+        "inicio_audio_s",
+        "fin_audio_s",
+        "ajuste",
+        "motivo",
+        "confianza",
+        "origen",
+        "estado",
+        "bloqueado"
+      ],
+      "title": "Corte",
+      "type": "object"
+    },
+    "Grafico": {
+      "additionalProperties": false,
+      "description": "Rótulo, título o cifra, atado a una palabra o a un tiempo de origen (fase 3).",
+      "properties": {
+        "id": {
+          "pattern": "^g[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "rotulo",
+            "titulo",
+            "cifra",
+            "legal"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "textos": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Textos",
+          "type": "array"
+        },
+        "ancla": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjetivoPalabra"
+            },
+            {
+              "$ref": "#/$defs/ObjetivoTiempo"
+            }
+          ],
+          "title": "Ancla"
+        },
+        "desplazamiento_s": {
+          "default": 0.0,
+          "title": "Desplazamiento S",
+          "type": "number"
+        },
+        "duracion_s": {
+          "anyOf": [
+            {
+              "maximum": 30.0,
+              "minimum": 1.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duracion S"
+        },
+        "motivo": {
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Motivo",
+          "type": "string"
+        },
+        "fuente": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "de dónde sale el dato (obligatoria en cifras: fase 4)",
+          "title": "Fuente"
+        },
+        "detras_de_persona": {
+          "default": false,
+          "title": "Detras De Persona",
+          "type": "boolean"
+        },
+        "origen": {
+          "enum": [
+            "usuario",
+            "agente"
+          ],
+          "title": "Origen",
+          "type": "string"
+        },
+        "bloqueado": {
+          "title": "Bloqueado",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "textos",
+        "ancla",
+        "motivo",
+        "origen",
+        "bloqueado"
+      ],
+      "title": "Grafico",
+      "type": "object"
+    },
+    "Insercion": {
+      "additionalProperties": false,
+      "description": "B-roll sobre el plano principal, atado a una palabra o a un tiempo de origen (se mueve con los cortes).",
+      "properties": {
+        "id": {
+          "pattern": "^b[0-9]{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "medio_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Medio Id",
+          "type": "string"
+        },
+        "entrada_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Entrada S",
+          "type": "number"
+        },
+        "ancla": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjetivoPalabra"
+            },
+            {
+              "$ref": "#/$defs/ObjetivoTiempo"
+            }
+          ],
+          "title": "Ancla"
+        },
+        "desplazamiento_s": {
+          "default": 0.0,
+          "title": "Desplazamiento S",
+          "type": "number"
+        },
+        "duracion_s": {
+          "maximum": 8.0,
+          "minimum": 1.2,
+          "title": "Duracion S",
+          "type": "number"
+        },
+        "audio": {
+          "default": "ambiente",
+          "enum": [
+            "ambiente",
+            "silencio"
+          ],
+          "title": "Audio",
+          "type": "string"
+        },
+        "nivel_ambiente_db": {
+          "default": -20.0,
+          "maximum": 0,
+          "minimum": -40,
+          "title": "Nivel Ambiente Db",
+          "type": "number"
+        },
+        "ajustar_a_tiempo": {
+          "default": true,
+          "title": "Ajustar A Tiempo",
+          "type": "boolean"
+        },
+        "origen": {
+          "enum": [
+            "usuario",
+            "agente"
+          ],
+          "title": "Origen",
+          "type": "string"
+        },
+        "bloqueado": {
+          "title": "Bloqueado",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "medio_id",
+        "ancla",
+        "duracion_s",
+        "origen",
+        "bloqueado"
+      ],
+      "title": "Insercion",
+      "type": "object"
+    },
+    "Motion": {
+      "additionalProperties": false,
+      "properties": {
+        "personalidad": {
+          "anyOf": [
+            {
+              "enum": [
+                "clinico_sereno",
+                "lujo_editorial",
+                "cine_epico",
+                "social_premium",
+                "arquitectonico"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Personalidad"
+        },
+        "grano": {
+          "anyOf": [
+            {
+              "maximum": 12,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grano"
+        },
+        "motion_blur": {
+          "default": true,
+          "title": "Motion Blur",
+          "type": "boolean"
+        },
+        "velo_contraste": {
+          "default": true,
+          "title": "Velo Contraste",
+          "type": "boolean"
+        }
+      },
+      "title": "Motion",
+      "type": "object"
+    },
+    "Motivo": {
+      "additionalProperties": false,
+      "properties": {
+        "categoria": {
+          "enum": [
+            "silencio",
+            "muletilla",
+            "retoma",
+            "falso_arranque",
+            "contenido",
+            "duracion",
+            "otro"
+          ],
+          "title": "Categoria",
+          "type": "string"
+        },
+        "texto": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Texto",
+          "type": "string"
+        }
+      },
+      "required": [
+        "categoria",
+        "texto"
+      ],
+      "title": "Motivo",
+      "type": "object"
+    },
+    "Musica": {
+      "additionalProperties": false,
+      "properties": {
+        "medio_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Medio Id",
+          "type": "string"
+        },
+        "inicio_programa_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Inicio Programa S",
+          "type": "number"
+        },
+        "ducking_db": {
+          "default": 14.0,
+          "maximum": 18,
+          "minimum": 12,
+          "title": "Ducking Db",
+          "type": "number"
+        },
+        "nivel_relativo_lu": {
+          "default": -4.0,
+          "maximum": 0,
+          "minimum": -12,
+          "title": "Nivel Relativo Lu",
+          "type": "number"
+        },
+        "final": {
+          "default": "natural",
+          "enum": [
+            "natural",
+            "fundido"
+          ],
+          "title": "Final",
+          "type": "string"
+        },
+        "origen": {
+          "default": "agente",
+          "enum": [
+            "usuario",
+            "agente"
+          ],
+          "title": "Origen",
+          "type": "string"
+        },
+        "bloqueado": {
+          "default": false,
+          "title": "Bloqueado",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "medio_id"
+      ],
+      "title": "Musica",
+      "type": "object"
+    },
+    "ObjetivoPalabra": {
+      "additionalProperties": false,
+      "properties": {
+        "palabra_id": {
+          "pattern": "^w[0-9]{6}$",
+          "title": "Palabra Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "palabra_id"
+      ],
+      "title": "ObjetivoPalabra",
+      "type": "object"
+    },
+    "ObjetivoTiempo": {
+      "additionalProperties": false,
+      "properties": {
+        "medio_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Medio Id",
+          "type": "string"
+        },
+        "tiempo_origen_s": {
+          "minimum": 0,
+          "title": "Tiempo Origen S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "medio_id",
+        "tiempo_origen_s"
+      ],
+      "title": "ObjetivoTiempo",
+      "type": "object"
+    },
+    "Pista": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^p[0-9]{3}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "video",
+            "audio",
+            "musica",
+            "graficos",
+            "subtitulos"
+          ],
+          "title": "Tipo",
+          "type": "string"
+        },
+        "clips": {
+          "items": {
+            "$ref": "#/$defs/Clip"
+          },
+          "title": "Clips",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "clips"
+      ],
+      "title": "Pista",
+      "type": "object"
+    },
+    "Privacidad": {
+      "additionalProperties": false,
+      "description": "Pistas de caras (fase 4): `<medio_sha>:tNN`. Las difuminadas se ocultan; las consentidas se dejan.",
+      "properties": {
+        "difuminar": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Difuminar",
+          "type": "array"
+        },
+        "consentidas": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Consentidas",
+          "type": "array"
+        }
+      },
+      "title": "Privacidad",
+      "type": "object"
+    },
+    "PunchIn": {
+      "additionalProperties": false,
+      "properties": {
+        "activo": {
+          "default": false,
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "escala": {
+          "default": 1.12,
+          "maximum": 1.2,
+          "minimum": 1.1,
+          "title": "Escala",
+          "type": "number"
+        }
+      },
+      "title": "PunchIn",
+      "type": "object"
+    },
+    "Racional": {
+      "additionalProperties": false,
+      "properties": {
+        "num": {
+          "minimum": 1,
+          "title": "Num",
+          "type": "integer"
+        },
+        "den": {
+          "minimum": 1,
+          "title": "Den",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Racional",
+      "type": "object"
+    },
+    "Resolucion": {
+      "additionalProperties": false,
+      "properties": {
+        "ancho": {
+          "minimum": 16,
+          "title": "Ancho",
+          "type": "integer"
+        },
+        "alto": {
+          "minimum": 16,
+          "title": "Alto",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ancho",
+        "alto"
+      ],
+      "title": "Resolucion",
+      "type": "object"
+    },
+    "Subtitulos": {
+      "additionalProperties": false,
+      "properties": {
+        "activo": {
+          "default": false,
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "estilo": {
+          "anyOf": [
+            {
+              "enum": [
+                "frase",
+                "palabra_clave"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estilo"
+        },
+        "max_caracteres_linea": {
+          "default": 42,
+          "maximum": 42,
+          "minimum": 20,
+          "title": "Max Caracteres Linea",
+          "type": "integer"
+        },
+        "max_lineas": {
+          "default": 2,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Max Lineas",
+          "type": "integer"
+        }
+      },
+      "title": "Subtitulos",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "esquema_version": {
+      "enum": [
+        "1.0.0",
+        "1.1.0",
+        "1.2.0",
+        "1.3.0",
+        "1.4.0"
+      ],
+      "title": "Esquema Version",
+      "type": "string"
+    },
+    "proyecto_id": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Proyecto Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "fps": {
+      "$ref": "#/$defs/Racional"
+    },
+    "resolucion": {
+      "$ref": "#/$defs/Resolucion"
+    },
+    "frecuencia_audio_hz": {
+      "const": 48000,
+      "title": "Frecuencia Audio Hz",
+      "type": "integer"
+    },
+    "pistas": {
+      "items": {
+        "$ref": "#/$defs/Pista"
+      },
+      "title": "Pistas",
+      "type": "array"
+    },
+    "cortes": {
+      "items": {
+        "$ref": "#/$defs/Corte"
+      },
+      "title": "Cortes",
+      "type": "array"
+    },
+    "anclas": {
+      "items": {
+        "$ref": "#/$defs/Ancla"
+      },
+      "title": "Anclas",
+      "type": "array"
+    },
+    "audio": {
+      "$ref": "#/$defs/AjustesAudio"
+    },
+    "punch_in": {
+      "$ref": "#/$defs/PunchIn"
+    },
+    "musica": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Musica"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "inserciones": {
+      "items": {
+        "$ref": "#/$defs/Insercion"
+      },
+      "title": "Inserciones",
+      "type": "array"
+    },
+    "subtitulos": {
+      "$ref": "#/$defs/Subtitulos"
+    },
+    "graficos": {
+      "items": {
+        "$ref": "#/$defs/Grafico"
+      },
+      "title": "Graficos",
+      "type": "array"
+    },
+    "motion": {
+      "$ref": "#/$defs/Motion"
+    },
+    "privacidad": {
+      "$ref": "#/$defs/Privacidad"
+    }
+  },
+  "required": [
+    "esquema_version",
+    "proyecto_id",
+    "version",
+    "fps",
+    "resolucion",
+    "frecuencia_audio_hz",
+    "pistas",
+    "cortes",
+    "anclas"
+  ],
+  "type": "object"
+}

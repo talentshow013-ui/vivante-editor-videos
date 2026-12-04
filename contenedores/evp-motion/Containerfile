@@ -1,0 +1,28 @@
+# evp-motion — Chromium headless-shell (repositorio de seguridad de Debian, versión fijada) + renderizador propio
+# por tubería CDP (Python de la biblioteca estándar). Sin Node, sin npm, sin Puppeteer, sin HyperFrames CLI.
+# Se construye con red (paso de instalación explícito) y se ejecuta SIEMPRE con --network none.
+# GSAP y las fuentes NO van en la imagen: llegan incrustadas en cada composición desde ~/EditorVideosPro/recursos
+# (verificados por sha256, ver modelos/RECURSOS.lock). Ver docs/adr/0005-renderizador-motion-propio.md.
+
+ARG DEBIAN_BASE=docker.io/library/debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a
+
+FROM ${DEBIAN_BASE}
+
+ARG CHROMIUM_VERSION=154.0.8037.57-1~deb13u1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      "chromium-headless-shell=${CHROMIUM_VERSION}" "chromium-common=${CHROMIUM_VERSION}" python3 \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --uid 1000 --create-home --shell /usr/sbin/nologin evp \
+ && mkdir -p /opt/evp \
+ && chromium-headless-shell --version > /opt/evp/versiones.txt \
+ && python3 --version >> /opt/evp/versiones.txt
+
+COPY renderizar.py /opt/evp/renderizar.py
+RUN python3 -m py_compile /opt/evp/renderizar.py && chmod 0555 /opt/evp/renderizar.py
+
+ENV DO_NOT_TRACK=1 HOME=/tmp XDG_CONFIG_HOME=/tmp/.config XDG_CACHE_HOME=/tmp/.cache
+USER 1000:1000
+WORKDIR /trabajo
+ENTRYPOINT ["python3", "/opt/evp/renderizar.py"]

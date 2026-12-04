@@ -1,0 +1,38 @@
+[project]
+name = "evp-voz"
+version = "0.1.0"
+description = "Voz local en español latino (Chatterbox Multilingual es-mx-latam, MIT) para el Editor de Videos Pro. Corre solo dentro del contenedor, sin red."
+requires-python = "==3.12.*"
+# Mismas versiones que evp-alineador para torch/transformers (auditadas). El código de Chatterbox va incorporado
+# (terceros/, commit auditado) y NO se instala chatterbox-tts de PyPI: fija torch 2.6, transformers 5.2,
+# diffusers 0.29 y gradio 6.8, todos con avisos de seguridad.
+dependencies = [
+    "torch==2.14.0+cpu",
+    "transformers==5.17.0",
+    "safetensors==0.8.0",
+    "tokenizers==0.23.2",
+    "numpy==2.5.3",
+    "diffusers>=0.38.0",
+    "librosa==0.11.0",
+    "scipy",
+    "s3tokenizer",
+    "conformer==0.3.2",
+    "einops",
+    "resemble-perth==1.0.1",
+    "tqdm",
+    "setuptools>=83",   # la 81 que trae torch tiene GHSA-h35f-9h28-mq5c (empaquetado de sdist)
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'aarch64'"]
+package = false
+
+# torch SOLO desde el índice CPU oficial de PyTorch (explicit: nada más sale de ahí).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
